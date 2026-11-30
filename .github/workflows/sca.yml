@@ -1,24 +1,26 @@
-name: dependency-audit
+name: excute-sca
 
-on:
-  push:
+on: push
 
 jobs:
-  sca-scan:
+  excute: 
+
     runs-on: ubuntu-latest
 
-    steps:
-      - name: 🧭 Fetch source repository
-        uses: actions/checkout@v4
+    steps: 
+      - name: 📦 checkout repo
+        uses: actions/checkout@v7
 
-      - name: 🟢 Configure Node runtime
-        uses: actions/setup-node@v4
+      - name: ⚙️ use node.js
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
-          package-manager-cache: false
-
-      - name: 📦 Restore node packages
+      
+      - name: 📥 install dependency
         run: npm install
+        
+      - name: 🧪 run test
+        run: npm test
 
-      - name: 🛡️ Audit dependencies for vulnerabilities
-        run: npm audit --audit-level=high || true
+      - name: 🔍 scan error
+        run: npm audit --audit=true
