@@ -1,4 +1,4 @@
-name: excute-sca
+name: execute-sca-check
 
 on: push
 
@@ -8,19 +8,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps: 
-      - name: 📦 checkout repo
+      - name: 📂 get the repository
         uses: actions/checkout@v7
 
-      - name: ⚙️ use node.js
+      - name: 🟢 setup node.js
         uses: actions/setup-node@v7
         with:
           node-version: '24'
       
-      - name: 📥 install dependency
+      - name: 📦 install dependencies
         run: npm install
         
-      - name: 🧪 run test
+      - name: ✅ run the tests
         run: npm test
 
-      - name: 🔍 scan error
+      - name: 🚨 check for vulnerabilities
         run: npm audit --audit=true
