@@ -1,0 +1,22 @@
+name: excute-sast
+
+on: push
+
+jobs:
+  excute: 
+
+    runs-on: ubuntu-latest
+
+    steps: 
+      - name: 📦 checkout repo
+        uses: actions/checkout@v7
+
+      - name: 🔎 bearer
+        uses: bearer/bearer-action@v2
+        with:
+          scanner: 'sast,secrets'
+          output: ${{ runner.temp }}/bearer-report.txt
+
+      - name: 📋 show scan report
+        if: ${{ always() }}
+        run: cat "$RUNNER_TEMP/bearer-report.txt"
