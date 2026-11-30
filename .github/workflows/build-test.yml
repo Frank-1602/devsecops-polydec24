@@ -9,20 +9,20 @@ jobs:
   build-test:
     runs-on: ubuntu-latest
     steps:
-      - name: 📦 Scarica repository
+      - name: 📦 Checkout repository
         uses: actions/checkout@v7
 
-      - name: ⚙️ Configura Node.js
+      - name: ⚙️ Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '24'
           package-manager-cache: false
 
-      - name: 📥 Installa dipendenze
+      - name: 📥 Install dependencies
         run: npm install
 
-      - name: 🏗️ Compila applicazione
+      - name: 🏗️ Build application
         run: npm run build
 
-      - name: 🧪 Esegui test
+      - name: 🧪 Run tests
         run: npm test
