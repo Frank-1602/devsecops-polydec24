@@ -1,28 +1,42 @@
-name: Build and Test
+name: build-and-test
 
 on: push
 
-permissions:
-  contents: read
-
 jobs:
-  build-test:
+  build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: 📦 Checkout repository
+      - name: 📂 Download source code
         uses: actions/checkout@v7
 
-      - name: ⚙️ Setup Node.js
+      - name: 🟢 Setup Node.js environment
         uses: actions/setup-node@v7
         with:
           node-version: '24'
-          package-manager-cache: false
 
-      - name: 📥 Install dependencies
+      - name: 📦 Install project packages
         run: npm install
 
-      - name: 🏗️ Build application
+      - name: 🔨 Compile Next.js build
         run: npm run build
 
-      - name: 🧪 Run tests
+  test:
+    needs: build
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 🗂️ Download source code
+        uses: actions/checkout@v7
+
+      - name: 🔌 Setup Node.js environment
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: 🧩 Install project packages
+        run: npm install
+
+      - name: ✅ Execute test suite
         run: npm test
