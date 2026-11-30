@@ -1,1 +1,15 @@
-Hello! And congrats, you've succesfully built and run your first GitHub Actions workflow file! You are a real DevOps now
+name: Hello World
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  hello-world:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Echo hello_world.txt
+        run: cat hello_world.txt
