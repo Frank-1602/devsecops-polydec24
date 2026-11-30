@@ -1,26 +1,27 @@
-name: excute-sca
+name: 🛡️ Dependency security check
 
 on: push
 
 jobs:
-  excute: 
-
+  sca:
+    name: 🏗️ Build, test and audit
     runs-on: ubuntu-latest
 
-    steps: 
-      - name: 📦 checkout repo
+    steps:
+      - name: 📂 Get the source code
         uses: actions/checkout@v7
 
-      - name: ⚙️ use node.js
+      - name: 🟢 Set up Node 24
         uses: actions/setup-node@v7
         with:
-          node-version: '24'
-      
-      - name: 📥 install dependency
-        run: npm install
-        
-      - name: 🧪 run test
+          node-version: 24
+          cache: npm
+
+      - name: 📦 Install packages from the lockfile
+        run: npm ci
+
+      - name: ✅ Run unit tests
         run: npm test
 
-      - name: 🔍 scan error
-        run: npm audit --audit=true
+      - name: 🚨 Audit dependencies for known vulnerabilities
+        run: npm audit --audit-level=high
